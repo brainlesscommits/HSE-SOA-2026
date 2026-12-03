@@ -1,0 +1,11 @@
+groups:
+  - name: warehouse
+    rules:
+      - alert: WarehouseConsumerLag
+        expr: consumer_lag{job="lag-exporter"} > 10
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Warehouse consumer lag on partition {{ $labels.partition }}'
+          description: '{{ $value }} records remain to be processed.'
